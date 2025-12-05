@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oráculo Totalplay 2026</title>
+    <!-- Tailwind CSS para estilos rápidos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <!-- Confeti para el efecto final -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            background: radial-gradient(circle at center, #2e0249 0%, #000000 100%);
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .mystic-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Animación de estrellas de fondo */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: transparent;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* La Esfera Mística */
+        .crystal-ball-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            perspective: 1000px;
+            cursor: pointer; /* Indicar que se puede interactuar */
+            transition: transform 0.3s;
+        }
+
+        .crystal-ball {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), rgba(138, 43, 226, 0.4), rgba(0, 0, 0, 0.8));
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 10;
+            animation: float 4s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.5s ease-out; /* Transición suave para el brillo */
+        }
+
+        /* Efecto al frotar (hover/active) */
+        .crystal-ball:active, .crystal-ball:hover {
+            box-shadow: 0 0 60px rgba(192, 38, 211, 0.8), inset 0 0 30px rgba(255, 255, 255, 0.4);
+            transform: scale(1.02);
+        }
+
+        /* EFECTO SUPER GLOW (Pasado de lanza) */
+        .super-glow {
+            box-shadow: 0 0 120px 60px rgba(255, 255, 255, 0.9), inset 0 0 60px rgba(255, 255, 255, 0.9) !important;
+            background: radial-gradient(circle at center, #ffffff 10%, #d8b4fe 90%) !important;
+            transform: scale(1.15) !important;
+            border-color: white !important;
+            z-index: 50;
+        }
+
+        .crystal-ball::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 20%;
+            width: 20%;
+            height: 15%;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+            transform: rotate(-45deg);
+        }
+
+        .inner-light {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 0 50px 20px rgba(255, 255, 255, 0.8), 0 0 100px 40px rgba(200, 100, 255, 0.5);
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        .pedestal {
+            width: 120px;
+            height: 40px;
+            background: linear-gradient(to bottom, #444, #111);
+            margin: -20px auto 0;
+            border-radius: 50%;
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 10px 20px black;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glowPulse {
+            0% { opacity: 0.2; box-shadow: 0 0 50px 20px rgba(138, 43, 226, 0.2); }
+            50% { opacity: 0.8; box-shadow: 0 0 80px 40px rgba(138, 43, 226, 0.6); }
+            100% { opacity: 0.2; box-shadow: 0 0 50px 20px rgba(138, 43, 226, 0.2); }
+        }
+
+        .predicting .inner-light {
+            animation: glowPulse 2s infinite;
+            opacity: 1;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1rem;
+        }
+
+        .btn-magic {
+            background: linear-gradient(45deg, #6b21a8, #c026d3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-magic:active {
+            transform: scale(0.95);
+        }
+
+        .shake-animation {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+
+    <!-- Fondo de estrellas generado por JS -->
+    <div id="starsContainer" class="stars"></div>
+
+    <!-- Título -->
+    <header class="text-center mb-8 animate-fade-in-down">
+        <h1 class="mystic-font text-3xl md:text-5xl text-purple-300 font-bold mb-2 drop-shadow-[0_0_10px_rgba(168,85,247,0.8)]">
+            El Oráculo 2026
+        </h1>
+        <p class="text-purple-200 text-sm md:text-base opacity-80">
+            Descubre tu destino en la operación...
+        </p>
+    </header>
+
+    <!-- Contenedor Principal -->
+    <main class="w-full max-w-md">
+        
+        <!-- La Esfera -->
+        <div class="mb-8">
+            <div class="crystal-ball-container" id="sphereContainer">
+                <div class="crystal-ball" id="ball" onclick="tocarEsfera()">
+                    <div class="inner-light" id="innerLight"></div>
+                    <span id="ballText" class="text-4xl opacity-50">?</span>
+                </div>
+                <div class="pedestal"></div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 1: Instrucciones / Calibración -->
+        <div id="instructionSection" class="glass-panel p-6 text-center transition-all duration-500">
+            <!-- Paso 1: Frotar físico -->
+            <div id="step1-content">
+                <h3 class="text-xl text-yellow-300 mystic-font mb-4">⚠️ Calibración Requerida</h3>
+                <p class="text-purple-100 mb-6 leading-relaxed">
+                    El oráculo está frío. <br>
+                    <span class="font-bold text-white">Frota la esfera (físicamente)</span> con tu dedo o cursor por <span class="text-yellow-300 font-bold text-lg">5 segundos</span> para cargarla de energía.
+                </p>
+                
+                <p id="warningMsg" class="text-red-400 font-bold text-sm mb-4 hidden">
+                    🚫 ¡No es verdad! Aún no tiene energía. ¡FROTA MÁS!
+                </p>
+
+                <button onclick="verificarCarga()" 
+                        class="btn-magic w-full py-3 rounded-lg font-bold text-white shadow-[0_0_15px_rgba(192,38,211,0.5)] uppercase tracking-wider">
+                    ¡Ya está cargada!
+                </button>
+            </div>
+
+            <!-- Paso 2: Tocar digital (Oculto al inicio) -->
+            <div id="step2-content" class="hidden">
+                <h3 class="text-xl text-purple-300 mystic-font mb-4">⚡ Transferencia de Energía</h3>
+                <p class="text-white mb-6 leading-relaxed text-lg animate-pulse">
+                    ¡Energía detectada! <br>
+                    Ahora <span class="text-yellow-300 font-bold">TOCA LA ESFERA</span> en la pantalla para liberarla.
+                </p>
+                <p class="text-xs text-purple-400">(Haz clic o toca la bola de cristal arriba)</p>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: Formulario de Entrada (Oculto al inicio) -->
+        <div id="inputSection" class="glass-panel p-6 text-center transition-all duration-500 hidden opacity-0 transform translate-y-4">
+            <label class="block text-purple-200 mb-4 text-lg">Conexión establecida ✨<br>¿Quién invoca al oráculo?</label>
+            <input type="text" id="userName" placeholder="Tu nombre aquí..." 
+                   class="w-full p-3 rounded bg-purple-900/50 border border-purple-500/50 text-white placeholder-purple-400 focus:outline-none focus:border-purple-300 text-center mb-6">
+            
+            <button onclick="consultarOraculo()" 
+                    class="btn-magic w-full py-3 rounded-lg font-bold text-white shadow-[0_0_15px_rgba(192,38,211,0.5)] uppercase tracking-wider">
+                Ver mi Futuro
+            </button>
+        </div>
+
+        <!-- SECCIÓN 3: Resultado (Oculto al inicio) -->
+        <div id="resultSection" class="glass-panel p-6 text-center hidden transform scale-95 transition-all duration-500">
+            <h2 class="text-xl text-purple-300 mb-2 mystic-font">El destino de <span id="displayName" class="text-white font-bold"></span>:</h2>
+            
+            <div class="my-6 min-h-[100px] flex items-center justify-center">
+                <p id="predictionText" class="text-lg md:text-xl font-light leading-relaxed text-white drop-shadow-md">
+                    <!-- Aquí va la predicción -->
+                </p>
+            </div>
+
+            <button onclick="reiniciar()" 
+                    class="mt-4 text-sm text-purple-300 hover:text-white underline decoration-dotted">
+                Consultar para otro compañero
+            </button>
+        </div>
+
+    </main>
+
+    <footer class="mt-12 text-center text-xs text-gray-500">
+        Diseñado para la Dinámica Navideña <br> Desarrolada por Esau
+    </footer>
+
+    <script>
+        // --- Lógica de Calibración ---
+        let loadTime;
+        let waitingForTouch = false; // Nueva bandera para saber si esperamos el toque digital
+        
+        window.onload = function() {
+            // Guardamos el momento exacto en que cargó la página
+            loadTime = new Date().getTime();
+            generarEstrellas();
+        };
+
+        function verificarCarga() {
+            const currentTime = new Date().getTime();
+            const timeDiff = (currentTime - loadTime) / 1000; // Diferencia en segundos
+            const warningMsg = document.getElementById('warningMsg');
+            const sphere = document.getElementById('sphereContainer');
+
+            if (timeDiff < 4) {
+                // Aún no pasan 4 segundos
+                warningMsg.textContent = "🚫 ¡No es verdad! Hazlo, la esfera necesita calor.";
+                warningMsg.classList.remove('hidden');
+                
+                // Efecto de error visual (shake)
+                sphere.classList.add('shake-animation');
+                setTimeout(() => sphere.classList.remove('shake-animation'), 500);
+            } else {
+                // Ya pasaron 4 segundos -> Pasamos al Paso 2 (Tocar digital)
+                activarPasoToque();
+            }
+        }
+
+        function activarPasoToque() {
+            // Ocultar paso 1 (texto de frotar)
+            document.getElementById('step1-content').classList.add('hidden');
+            // Mostrar paso 2 (texto de tocar)
+            document.getElementById('step2-content').classList.remove('hidden');
+            
+            // Activar la bandera para que el clic en la bola funcione
+            waitingForTouch = true;
+        }
+
+        function tocarEsfera() {
+            // Si no estamos en la fase de tocar, no hacer nada (o hacer comportamiento normal)
+            if (!waitingForTouch) return;
+
+            const ball = document.getElementById('ball');
+            
+            // 1. Efecto PASADO DE LANZA (Super Glow)
+            ball.classList.add('super-glow');
+            
+            // 2. Desactivar bandera para que no se repita
+            waitingForTouch = false;
+
+            // 3. Esperar un momento (1 segundo) con el brillo a tope y luego mostrar el form
+            setTimeout(() => {
+                mostrarInput();
+                // Opcional: quitar el brillo extremo después de mostrar el form, o dejarlo un poco más
+                setTimeout(() => {
+                    ball.classList.remove('super-glow');
+                }, 500);
+            }, 1000);
+        }
+
+        function mostrarInput() {
+            const instructionSection = document.getElementById('instructionSection');
+            const inputSection = document.getElementById('inputSection');
+
+            // Ocultar instrucciones (todo el contenedor)
+            instructionSection.style.opacity = '0';
+            setTimeout(() => {
+                instructionSection.classList.add('hidden');
+                
+                // Mostrar formulario suavemente
+                inputSection.classList.remove('hidden');
+                // Pequeño timeout para permitir que el navegador procese el remove hidden
+                setTimeout(() => {
+                    inputSection.classList.remove('opacity-0');
+                    inputSection.classList.remove('translate-y-4');
+                }, 50);
+            }, 500);
+        }
+
+        // --- Lógica Original del Oráculo ---
+
+        // Generar estrellas de fondo
+        function generarEstrellas() {
+            const starsContainer = document.getElementById('starsContainer');
+            for (let i = 0; i < 50; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const size = Math.random() * 3;
+                const duration = Math.random() * 3 + 2;
+                
+                star.style.left = `${x}%`;
+                star.style.top = `${y}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.setProperty('--duration', `${duration}s`);
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        const predicciones = [
+            "¡Milagro! El titular contestará al primer tono y cerrarás en 2 minutos con un 100 de Calidad.",
+            "Tu auditor de Calidad escuchará tu llamada y llorará de emoción: 100 perfecto.",
+            "Mayra revisará tus métricas y dirá frente a todos: '¡Impecable, eres el ejemplo a seguir!'",
+            "Mane escuchará tu llamada y dirá que es la mejor gestión que ha oído en el mes.",
+            "Blanca te felicitará personalmente por mantener tu AHT perfecto en 3 minutos toda la semana.",
+            "Lorie no tendrá que corregirte nada, solo firmará tu bono completo con una sonrisa.",
+            "Faty te pondrá de ejemplo con los nuevos ingresos como el 'Master de Calidad Total'.",
+            "Lograrás esa reagenda imposible en 3 minutos y Mayra no encontrará ni un solo error.",
+            "Mane y Blanca se pelearán por tenerte en su equipo debido a tus dieces perfectos.",
+            "Lorie revisará 50 llamadas tuyas y su feedback será: 'No tengo nada que enseñarte'.",
+            "Faty te dirá en la junta: 'Así es como se cierra un folio, aprendan'.",
+            "Serás intocable: 12 meses seguidos con 100 en Calidad y AHT perfecto.",
+            "En 2026, Calidad intentará bajarte puntos, pero tu script será blindado e impecable.",
+            "El sistema cargará tan rápido que te sobrará tiempo.",
+            "Ese cliente difícil quedará satisfecho rápido y Blanca te felicitará por el manejo de la llamada.",
+            "Resolverás el problema del técnico en 2 minutos y Mane te usará de ejemplo en capacitación.",
+            "Evitarás ese 'Error Grave' justo cuando Mayra esté monitoreandote.",
+            "En 2026, tus llamadas fluirán tan rápido y Lorie te amará.",
+            "Tu computadora no se trabará en 2026 y Faty estará orgullosa de tu eficiencia.",
+            "Tu métrica de Calidad será la envidia del piso.",
+            "El técnico entenderá tus indicaciones a la primera y Calidad te pondrá 100.",
+            "Te harás viral en la oficina por tener el mejor AHT y Cero errores.",
+            "Tus días de descanso caerán en puente y regresarás a sacar puro 100.",
+            "Atenderas las llamadas en segundos y te llevarás el bono completo."
+        ];
+
+        function consultarOraculo() {
+            const nameInput = document.getElementById('userName');
+            const name = nameInput.value.trim();
+
+            if (!name) {
+                alert("El oráculo necesita un nombre para conectar con el destino.");
+                return;
+            }
+
+            document.getElementById('inputSection').classList.add('hidden');
+            document.getElementById('ballText').textContent = "";
+            document.getElementById('ball').classList.add('predicting');
+            
+            setTimeout(() => {
+                mostrarResultado(name);
+            }, 1500);
+        }
+
+        function mostrarResultado(name) {
+            document.getElementById('ball').classList.remove('predicting');
+            document.getElementById('ballText').innerHTML = "✨";
+
+            const indice = Math.floor(Math.random() * predicciones.length);
+            const prediccion = predicciones[indice];
+
+            document.getElementById('displayName').textContent = name;
+            document.getElementById('predictionText').textContent = `"${prediccion}"`;
+            
+            const resultSection = document.getElementById('resultSection');
+            resultSection.classList.remove('hidden');
+            resultSection.classList.remove('scale-95');
+            resultSection.classList.add('scale-100');
+
+            lanzarConfeti();
+        }
+
+        function reiniciar() {
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('resultSection').classList.add('scale-95');
+            
+            // Regresamos al Input directamente, no a las instrucciones de frotar
+            const inputSection = document.getElementById('inputSection');
+            inputSection.classList.remove('hidden');
+            // Aseguramos que sea visible y esté en su lugar
+            inputSection.classList.remove('opacity-0');
+            inputSection.classList.remove('translate-y-4');
+            
+            document.getElementById('userName').value = "";
+            document.getElementById('ballText').textContent = "?";
+        }
+
+        function lanzarConfeti() {
+            var count = 200;
+            var defaults = {
+                origin: { y: 0.7 },
+                colors: ['#a855f7', '#e879f9', '#ffffff']
+            };
+
+            function fire(particleRatio, opts) {
+                confetti(Object.assign({}, defaults, opts, {
+                    particleCount: Math.floor(count * particleRatio)
+                }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+    </script>
+</body>
+</html>
